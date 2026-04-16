@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Графический редактор</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #333;
+            font-family: Arial, sans-serif;
+        }
+        
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .controls {
+            margin-bottom: 15px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        button:hover {
+            background-color: #ff6666;
+        }
+        
+        #canvas {
+            border: 2px solid #666;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+    <h1>Графический редактор</h1>
+    
+    <div class="controls">
+        <button id="clearBtn">Очистить</button>
+    </div>
+    
+    <canvas id="canvas" width="800" height="600"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const clearBtn = document.getElementById('clearBtn');
+        
+        let isDrawing = false;
+        let startX, startY;
+        
+        // Устанавливаем черный фон
+        function setBlackBackground() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        // Инициализация - черный фон
+        setBlackBackground();
+        
+        // Обработчик нажатия кнопки "Очистить"
+        clearBtn.addEventListener('click', () => {
+            setBlackBackground();
+        });
+        
+        // Начало рисования
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            startX = e.clientX - rect.left;
+            startY = e.clientY - rect.top;
+        });
+        
+        // Рисование прямоугольника
+        canvas.addEventListener('mouseup', (e) => {
+            if (!isDrawing) return;
+            
+            isDrawing = false;
+            const rect = canvas.getBoundingClientRect();
+            const endX = e.clientX - rect.left;
+            const endY = e.clientY - rect.top;
+            
+            const width = endX - startX;
+            const height = endY - startY;
+            
+            // Рисуем белый прямоугольник
+            ctx.fillStyle = 'white';
+            ctx.fillRect(startX, startY, width, height);
+        });
+        
+        // Отмена рисования при уходе мыши
+        canvas.addEventListener('mouseleave', () => {
+            isDrawing = false;
+        });
+    </script>
+</body>
+</html>
